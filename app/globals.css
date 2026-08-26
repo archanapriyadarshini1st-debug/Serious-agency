@@ -320,6 +320,52 @@ html.lenis body {
   animation-duration: 2.4s;
 }
 
+/* -------------------------------- preloader ------------------------------- */
+
+.pre-root {
+  transition: transform 0.85s var(--ease-snap);
+  will-change: transform;
+}
+.pre-root[data-done="true"] {
+  transform: translateY(-100%);
+}
+
+.pre-word {
+  display: inline-block;
+  transform: translateY(130%) rotate(4deg);
+  animation: pre-rise 0.9s var(--ease-out-expo) 0.05s forwards;
+}
+.pre-word-2 {
+  animation-delay: 0.16s;
+}
+@keyframes pre-rise {
+  to {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.pre-sub {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: pre-fade 0.55s var(--ease-out-expo) 0.4s forwards;
+}
+@keyframes pre-fade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pre-body {
+  transition:
+    opacity 0.35s var(--ease-out-expo),
+    transform 0.35s var(--ease-out-expo);
+}
+.pre-root[data-done="true"] .pre-body {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+
 /* reduced motion: kill ambient loops */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
