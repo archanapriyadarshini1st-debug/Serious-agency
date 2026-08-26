@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  /* palette */
+  --color-ink: #0a0a0b;
+  --color-coal: #131316;
+  --color-ash: #1c1c21;
+  --color-cream: #f1efe9;
+  --color-fog: #8b8b93;
+  --color-lime: #cdff00;
+  --color-blush: #ff8a9b;
+  --color-violet: #8b7bff;
+
+  /* type */
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* motion */
+  --ease-snap: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* misc */
+  --radius-shell: 2rem;
+}
+
+/* ---------------------------------- base ---------------------------------- */
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2b31;
+  border-radius: 99px;
+  border: 2px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lime);
+}
+
+/* lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------------------------------- type ---------------------------------- */
+
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-cream);
+}
+.text-stroke-lime {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-lime);
+}
+.text-stroke-fog {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-fog);
+}
+
+.display-tight {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* --------------------------------- utility -------------------------------- */
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em;
+}
+
+.mask-line > span {
+  display: block;
+}
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -100%;
+  z-index: 90;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  animation: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -8%); }
+  20% { transform: translate(-12%, 4%); }
+  30% { transform: translate(6%, -14%); }
+  40% { transform: translate(-4%, 12%); }
+  50% { transform: translate(-12%, 6%); }
+  60% { transform: translate(12%, 0%); }
+  70% { transform: translate(0%, 10%); }
+  80% { transform: translate(3%, 16%); }
+  90% { transform: translate(-10%, 6%); }
+}
+
+/* marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* rotating badge */
+.rotate-slow {
+  animation: spin 14s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* pulsing availability dot */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pulse-ring 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* card shell */
+.shell {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(241, 239, 233, 0.09);
+  border-radius: var(--radius-shell);
+}
+
+/* hairline dividers */
+.hairline {
+  border-color: rgba(241, 239, 233, 0.1);
+}
+
+/* hero glow */
+.hero-glow {
+  background:
+    radial-gradient(55% 45% at 68% 38%, rgba(205, 255, 0, 0.11) 0%, transparent 70%),
+    radial-gradient(45% 40% at 30% 72%, rgba(255, 138, 155, 0.09) 0%, transparent 70%);
+}
+
+/* anthropomorphic mascot (CSS) */
+.mascot-blob {
+  position: relative;
+  background: var(--color-lime);
+  border-radius: 42% 58% 55% 45% / 50% 46% 54% 50%;
+  animation: blob-morph 7s ease-in-out infinite;
+}
+@keyframes blob-morph {
+  0%, 100% { border-radius: 42% 58% 55% 45% / 50% 46% 54% 50%; }
+  33% { border-radius: 58% 42% 45% 55% / 46% 54% 46% 54%; }
+  66% { border-radius: 45% 55% 60% 40% / 55% 45% 55% 45%; }
+}
+.mascot-eye {
+  position: absolute;
+  top: 38%;
+  width: 13px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  animation: mascot-blink 4.2s ease-in-out infinite;
+}
+.mascot-eye:first-of-type { left: 24%; }
+.mascot-eye:last-of-type { right: 24%; }
+@keyframes mascot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+.mascot-smile {
+  position: absolute;
+  bottom: 26%;
+  left: 50%;
+  width: 26px;
+  height: 13px;
+  border-bottom: 4px solid var(--color-ink);
+  border-radius: 0 0 999px 999px;
+  transform: translateX(-50%);
+}
+.group:hover .mascot-blob {
+  animation-duration: 2.4s;
+}
+
+/* reduced motion: kill ambient loops */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .rotate-slow,
+  .grain::after,
+  .mascot-blob,
+  .mascot-eye {
+    animation: none !important;
+  }
+}
