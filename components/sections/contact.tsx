@@ -63,7 +63,7 @@ export function Contact() {
             <div>
               <Reveal>
                 <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.3em] text-canvas/70">
-                  05 — Contact
+                  08 — Contact
                 </p>
               </Reveal>
               <h2 className="display-serif text-[13vw] text-ink sm:text-[10vw] lg:text-[7.5rem]">

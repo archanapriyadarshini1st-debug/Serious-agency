@@ -63,6 +63,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
   useGSAP(
     () => {
       if (!ref.current) return;
+      const media = ref.current.querySelector("[data-media]");
       const img = ref.current.querySelector("[data-img]");
       const meta = ref.current.querySelector("[data-meta]");
       const label = ref.current.querySelector("[data-label]");
@@ -76,13 +77,12 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
       ref.current.addEventListener("mouseenter", enter);
       ref.current.addEventListener("mouseleave", leave);
 
-      // scroll parallax on the artwork
+      // scroll parallax lives on the wrapper so it never fights the hover zoom
       gsap.fromTo(
-        img,
-        { yPercent: -7, scale: 1.12 },
+        media,
+        { yPercent: -6 },
         {
-          yPercent: 7,
-          scale: 1.12,
+          yPercent: 6,
           ease: "none",
           scrollTrigger: {
             trigger: ref.current,
@@ -114,15 +114,17 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
               p.featured ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[4/3]"
             }`}
           >
-            <Image
-              data-img
-              src={p.img}
-              alt={`${p.title} — ${p.category}`}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover transition-transform duration-700 will-change-transform"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent" />
+            <div data-media className="absolute inset-0 will-change-transform" style={{ transform: "scale(1)" }}>
+              <Image
+                data-img
+                src={p.img}
+                alt={`${p.title} — ${p.category}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover will-change-transform"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent" />
+            </div>
             {/* hover label */}
             <div
               data-label

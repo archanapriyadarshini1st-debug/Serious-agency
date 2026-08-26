@@ -13,9 +13,10 @@ import { Magnetic } from "@/components/ui/magnetic";
 
 const LINKS = [
   { label: "Work", href: "#work" },
+  { label: "Lab", href: "#lab" },
   { label: "Studio", href: "#studio" },
-  { label: "Capabilities", href: "#capabilities" },
   { label: "Process", href: "#process" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export function Nav() {

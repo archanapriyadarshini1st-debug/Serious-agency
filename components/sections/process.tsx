@@ -69,7 +69,7 @@ export function Process() {
         <div className="mb-16 md:mb-24">
           <Reveal>
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-coral-deep">
-              04 — Process
+              05 — Process
             </p>
           </Reveal>
           <h2 className="display-serif max-w-4xl text-6xl text-ink sm:text-7xl md:text-8xl">
