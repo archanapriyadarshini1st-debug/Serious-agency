@@ -78,16 +78,16 @@ export function Studio() {
   );
 
   return (
-    <section id="studio" ref={sectionRef} className="relative bg-coal">
-      {/* ambient glow */}
+    <section id="studio" ref={sectionRef} className="relative bg-surface">
+      {/* warm ambient glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <div className="absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-lime/10 blur-[120px]" />
-        <div className="absolute -right-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-blush/10 blur-[120px]" />
+        <div className="absolute -left-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(204,120,92,0.14),transparent_65%)]" />
+        <div className="absolute -right-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(93,184,166,0.14),transparent_65%)]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-5 py-28 md:px-10 md:py-36">
         <Reveal>
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-lime">
+          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-coral-deep">
             02 — The Studio
           </p>
         </Reveal>
@@ -96,12 +96,12 @@ export function Studio() {
           {/* sticky rail */}
           <div className="lg:sticky lg:top-1/3 lg:self-start">
             <Reveal>
-              <h2 className="display-tight text-5xl text-cream sm:text-6xl md:text-7xl">
-                Half studio
+              <h2 className="display-serif text-6xl text-ink sm:text-6xl md:text-7xl">
+                Half studio,
                 <br />
-                <span className="text-lime">half lab</span>
+                <span className="italic text-coral-deep">half lab</span>
               </h2>
-              <p className="mt-6 max-w-sm text-base leading-relaxed text-fog">
+              <p className="mt-6 max-w-sm text-base leading-relaxed text-body">
                 11 humans. 4 time zones. One rule: never ship something we
                 wouldn&apos;t put on our own site.
               </p>
@@ -109,15 +109,15 @@ export function Studio() {
 
             <div className="mt-12 hidden grid-cols-3 gap-6 lg:grid">
               {["2019", "68", "9"].map((n, i) => (
-                <div key={n} className="border-l border-white/10 pl-4">
+                <div key={n} className="border-l border-ink/10 pl-4">
                   <p
                     data-count
                     style={{ opacity: i === 0 ? 1 : 0.25 }}
-                    className="font-display text-4xl font-extrabold text-cream transition-opacity duration-300"
+                    className="display-serif text-4xl font-bold text-ink transition-opacity duration-300"
                   >
                     {n}
                   </p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-fog">
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
                     {["Founded", "Projects shipped", "Design awards"][i]}
                   </p>
                 </div>
@@ -128,7 +128,7 @@ export function Studio() {
             <Reveal delay={0.2}>
               <div
                 data-cursor="hover"
-                className="group mt-14 flex max-w-sm items-center gap-5 rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-500 hover:border-lime/40"
+                className="group mt-14 flex max-w-sm items-center gap-5 rounded-3xl border border-ink/5 bg-canvas p-5 shadow-[0_16px_40px_-16px_rgba(101,89,73,0.25)] transition-shadow duration-500 hover:shadow-[0_20px_48px_-16px_rgba(101,89,73,0.4)]"
               >
                 <div className="mascot-blob relative grid h-20 w-20 shrink-0 place-items-center">
                   <span className="mascot-eye" />
@@ -136,10 +136,10 @@ export function Studio() {
                   <span className="mascot-smile" />
                 </div>
                 <div>
-                  <p className="font-display text-sm font-extrabold uppercase tracking-tight text-cream">
-                    Meet Blip<span className="text-lime">™</span>
+                  <p className="display-serif text-lg font-bold text-ink">
+                    Meet Blip<span className="text-coral-deep">™</span>
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-fog">
+                  <p className="mt-2 text-xs leading-relaxed text-muted">
                     Our studio mascot. He watches the cursor, blinks on a timer,
                     and judges every pixel we ship.
                   </p>
@@ -162,20 +162,20 @@ export function Studio() {
                     className={i === 0 ? "relative" : "absolute inset-0"}
                   >
                     {i === 0 && (
-                      <span className="pointer-events-none absolute -left-2 -top-8 select-none font-display text-[9rem] font-extrabold leading-none text-lime/10 md:text-[13rem]">
+                      <span className="pointer-events-none absolute -left-2 -top-14 select-none display-serif text-[10rem] font-bold leading-none text-coral/15 md:text-[14rem]">
                         “
                       </span>
                     )}
                     <span
                       className={`mb-5 inline-block rounded-full border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.25em] ${
                         i === 0
-                          ? "border-lime/30 text-lime"
-                          : "border-blush/30 text-blush"
+                          ? "border-coral/30 bg-canvas text-coral-deep"
+                          : "border-teal/30 bg-canvas text-teal"
                       }`}
                     >
                       {p.kicker}
                     </span>
-                    <p className="display-tight max-w-2xl text-3xl text-cream sm:text-4xl md:text-5xl">
+                    <p className="display-serif max-w-2xl text-4xl text-ink sm:text-5xl md:text-[3.4rem] md:leading-[1.05]">
                       {p.text}
                     </p>
                   </div>

@@ -64,27 +64,27 @@ export function Process() {
   );
 
   return (
-    <section id="process" ref={sectionRef} className="relative bg-ink">
+    <section id="process" ref={sectionRef} className="relative bg-canvas">
       <div className="mx-auto max-w-7xl px-5 py-28 md:px-10 md:py-40">
         <div className="mb-16 md:mb-24">
           <Reveal>
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-lime">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-coral-deep">
               04 — Process
             </p>
           </Reveal>
-          <h2 className="display-tight max-w-4xl text-5xl text-cream sm:text-7xl md:text-8xl">
+          <h2 className="display-serif max-w-4xl text-6xl text-ink sm:text-7xl md:text-8xl">
             Boring process.
             <br />
-            <span className="text-stroke">Ridiculous output.</span>
+            <span className="italic text-coral">Ridiculous output.</span>
           </h2>
         </div>
 
         <div className="relative">
           {/* progress line */}
-          <div className="absolute bottom-6 left-[23.5px] top-6 w-px bg-white/10 md:left-[31.5px]" aria-hidden>
+          <div className="absolute bottom-6 left-[23.5px] top-6 w-px bg-ink/10 md:left-[31.5px]" aria-hidden>
             <div
               ref={lineRef}
-              className="h-full w-full origin-top bg-gradient-to-b from-lime to-blush"
+              className="h-full w-full origin-top bg-gradient-to-b from-coral via-amber to-teal"
               style={{ transform: "scaleY(0)" }}
             />
           </div>
@@ -95,32 +95,32 @@ export function Process() {
                 <div className="group relative grid gap-6 py-10 pl-16 md:grid-cols-[120px_1fr_1.2fr] md:gap-10 md:py-14 md:pl-24">
                   {/* node */}
                   <span
-                    className={`absolute left-2 top-14 h-8 w-8 rounded-full border md:left-4 ${
+                    className={`absolute left-2 top-14 h-8 w-8 rounded-full md:left-4 ${
                       i === 0
-                        ? "border-lime bg-lime/20 shadow-[0_0_24px_rgba(205,255,0,0.4)]"
-                        : "border-white/20 bg-ink"
+                        ? "clay-orb border-coral/40"
+                        : "clay-press border-ink/10 bg-surface"
                     }`}
                     aria-hidden
                   />
 
                   <div>
-                    <p className="font-display text-6xl font-extrabold text-stroke transition-all duration-500 group-hover:text-lime group-hover:[-webkit-text-stroke:0px] md:text-8xl">
+                    <p className="display-serif text-7xl font-bold text-stroke transition-[color,-webkit-text-stroke-color] duration-500 group-hover:text-coral group-hover:[-webkit-text-stroke:0px] md:text-8xl">
                       {s.n}
                     </p>
-                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-fog">
+                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
                       {s.time}
                     </p>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight text-cream transition-colors duration-300 group-hover:text-lime md:text-5xl">
+                    <h3 className="display-serif text-4xl font-bold tracking-tight text-ink transition-colors duration-300 group-hover:text-coral-deep md:text-5xl">
                       {s.title}
                     </h3>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {s.tags.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-fog"
+                          className="rounded-full border border-hairline bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-muted"
                         >
                           {t}
                         </span>
@@ -128,7 +128,7 @@ export function Process() {
                     </div>
                   </div>
 
-                  <p className="max-w-lg text-base leading-relaxed text-fog md:text-lg">
+                  <p className="max-w-lg text-base leading-relaxed text-body md:text-lg">
                     {s.text}
                   </p>
                 </div>

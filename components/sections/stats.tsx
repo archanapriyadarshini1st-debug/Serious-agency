@@ -44,28 +44,28 @@ export function Stats() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-y border-white/10 bg-coal"
+      className="relative overflow-hidden bg-coral-deep"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute left-1/2 top-1/2 h-[30rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime/[0.06] blur-[140px]" />
+        <div className="absolute left-1/2 top-1/2 h-[30rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(250,249,245,0.18),transparent_70%)]" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-2 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-4">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-2 px-5 py-16 md:px-10 md:py-20 lg:grid-cols-4">
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.08}>
             <div
               className={`px-6 py-6 md:py-2 ${
-                i % 2 === 1 || i > 0 ? "border-white/10 lg:border-l" : ""
+                i % 2 === 1 || i > 0 ? "border-canvas/20 lg:border-l" : ""
               } ${i % 2 === 1 ? "border-l" : ""}`}
             >
-              <p className="font-display text-6xl font-extrabold tracking-tight text-cream md:text-7xl">
+              <p className="display-serif text-6xl font-bold tracking-tight text-canvas md:text-7xl">
                 <span data-num={s.value}>0</span>
-                <span className="text-lime">{s.suffix}</span>
+                <span className="text-amber">{s.suffix}</span>
               </p>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.22em] text-cream/80">
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.22em] text-canvas/90">
                 {s.label}
               </p>
-              <p className="mt-1 text-sm text-fog">{s.note}</p>
+              <p className="mt-1 text-sm text-canvas/70">{s.note}</p>
             </div>
           </Reveal>
         ))}

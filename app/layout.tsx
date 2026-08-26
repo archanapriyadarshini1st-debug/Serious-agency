@@ -6,20 +6,22 @@ import { Cursor } from "@/components/cursor";
 import { Nav } from "@/components/nav";
 import { Preloader } from "@/components/preloader";
 
-const syne = localFont({
-  src: "./fonts/syne-800.woff2",
-  variable: "--font-syne",
-  weight: "800",
+const sourceSerif = localFont({
+  src: [
+    { path: "./fonts/serif-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/serif-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-source-serif",
   display: "swap",
 });
 
-const grotesk = localFont({
+const inter = localFont({
   src: [
-    { path: "./fonts/space-grotesk-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/space-grotesk-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/space-grotesk-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/inter-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/inter-700.woff2", weight: "700", style: "normal" },
   ],
-  variable: "--font-space-grotesk",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -33,7 +35,7 @@ const mono = localFont({
 export const metadata: Metadata = {
   title: "Serious® — A Digital Studio for Serious Brands",
   description:
-    "Serious is an award-winning digital studio crafting branded websites, products and 3D experiences with motion, WebGL and zero boring pixels.",
+    "Serious is an award-winning digital studio crafting branded websites, products and 3D experiences with motion, WebGL and a warm, human touch.",
   keywords: [
     "digital agency",
     "web design",
@@ -53,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#faf9f5",
 };
 
 export default function RootLayout({
@@ -62,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${grotesk.variable} ${mono.variable} h-full antialiased`}
+      className={`${sourceSerif.variable} ${inter.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="grain min-h-full">
         <SmoothScrollProvider>

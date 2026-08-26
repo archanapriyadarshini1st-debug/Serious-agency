@@ -110,7 +110,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
       >
         <a href="#contact" onClick={(e) => e.preventDefault()} className="block" aria-label={`View ${p.title} case study`}>
           <div
-            className={`relative overflow-hidden rounded-3xl border border-white/10 bg-coal ${
+            className={`relative overflow-hidden rounded-[1.75rem] bg-dark shadow-[0_24px_48px_-20px_rgba(20,20,19,0.35)] ${
               p.featured ? "aspect-[16/9] md:aspect-[21/9]" : "aspect-[4/3]"
             }`}
           >
@@ -122,11 +122,11 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover transition-transform duration-700 will-change-transform"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent" />
             {/* hover label */}
             <div
               data-label
-              className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-ink opacity-0"
+              className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-canvas text-ink opacity-0 shadow-lg"
             >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M2 14L14 2M14 2H5M14 2V11" stroke="currentColor" strokeWidth="1.5" />
@@ -136,14 +136,14 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
 
           <div className="mt-4 flex items-start justify-between gap-4">
             <div>
-              <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-cream transition-colors duration-300 group-hover:text-lime md:text-3xl">
+              <h3 className="display-serif text-3xl font-bold tracking-tight text-ink transition-colors duration-300 group-hover:text-coral-deep md:text-4xl">
                 {p.title}
               </h3>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-fog">
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
                 {p.category} — {p.year}
               </p>
             </div>
-            <span className="font-display text-lg font-bold text-white/25">
+            <span className="display-serif text-xl font-bold text-ink/20">
               {String(index + 1).padStart(2, "0")}
             </span>
           </div>
@@ -151,7 +151,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
             {p.tags.map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-fog"
+                className="rounded-full border border-hairline bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-muted"
               >
                 {t}
               </span>
@@ -165,24 +165,24 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
 
 export function Work() {
   return (
-    <section id="work" className="relative z-[6] bg-ink">
+    <section id="work" className="relative bg-canvas">
       <div className="mx-auto max-w-7xl px-5 py-28 md:px-10 md:py-40">
         <div className="mb-16 flex flex-col gap-6 md:mb-24 md:flex-row md:items-end md:justify-between">
           <div>
             <Reveal>
-              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-lime">
+              <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-coral-deep">
                 01 — Selected Work
               </p>
             </Reveal>
-            <h2 className="display-tight text-5xl text-cream sm:text-7xl md:text-8xl">
+            <h2 className="display-serif text-6xl text-ink sm:text-7xl md:text-8xl">
               <SplitText>Work that</SplitText>
-              <span className="block text-stroke">
+              <span className="block italic text-coral">
                 <SplitText as="span">works</SplitText>
               </span>
             </h2>
           </div>
           <Reveal delay={0.15}>
-            <p className="max-w-xs text-sm leading-relaxed text-fog md:text-right">
+            <p className="max-w-xs text-sm leading-relaxed text-muted md:text-right">
               A few projects we&apos;re proud of. Every one shipped on time,
               on budget, and measured. Explore the full archive on request.
             </p>
@@ -197,15 +197,15 @@ export function Work() {
       </div>
 
       {/* awards ticker */}
-      <div className="border-y border-white/10 py-5">
+      <div className="border-y border-hairline bg-surface py-5">
         <Marquee duration={24} pauseOnHover>
           {["Awwwards SOTD ×3", "FWA of the Day ×2", "CSSDA Best UI", "Webby Nominee", "Dribbble Team of the Year"].map(
             (a) => (
               <span
                 key={a}
-                className="mx-6 flex items-center gap-6 font-mono text-xs uppercase tracking-[0.25em] text-fog"
+                className="mx-6 flex items-center gap-6 font-mono text-xs uppercase tracking-[0.25em] text-muted"
               >
-                <span className="text-lime">★</span> {a}
+                <span className="text-coral">★</span> {a}
               </span>
             ),
           )}

@@ -6,9 +6,11 @@ import { Suspense, useRef, useState } from "react";
 import type { Group, Mesh } from "three";
 import * as THREE from "three";
 
-const LIME = "#cdff00";
-const BLUSH = "#ff8a9b";
-const INK = "#0a0a0b";
+const CORAL = "#cc785c";
+const CORAL_DEEP = "#a9583e";
+const AMBER = "#e8a55a";
+const INK = "#141413";
+const CREAM = "#faf9f5";
 
 /* --------------------------------- eyes ---------------------------------- */
 
@@ -73,16 +75,16 @@ function Eye({
       {/* highlight */}
       <mesh position={[0.08, 0.14, 0.28]} scale={0.32}>
         <sphereGeometry args={[0.3, 16, 16]} />
-        <meshBasicMaterial color="#ffffff" />
+        <meshBasicMaterial color={CREAM} />
       </mesh>
       {/* blush */}
       <mesh position={[0.4 * side, -0.34, -0.1]} scale={0.5}>
         <sphereGeometry args={[0.4, 24, 24]} />
         <meshStandardMaterial
-          color={BLUSH}
+          color={AMBER}
           roughness={0.6}
           transparent
-          opacity={0.35}
+          opacity={0.4}
         />
       </mesh>
     </group>
@@ -105,7 +107,7 @@ function Mascot() {
       body.current.scale.set(2.2 * (2 - s) * 0.5, 2.2 * s * 0.5, 2.2);
     }
     if (material.current) {
-      const target = hovered ? 0.5 : 0.18;
+      const target = hovered ? 0.45 : 0.15;
       material.current.emissiveIntensity +=
         (target - material.current.emissiveIntensity) * 0.08;
     }
@@ -113,6 +115,12 @@ function Mascot() {
 
   return (
     <group>
+      {/* soft clay ground shadow */}
+      <mesh position={[0, -2.9, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[2.4, 48]} />
+        <meshBasicMaterial color={CORAL_DEEP} transparent opacity={0.12} />
+      </mesh>
+
       <Float speed={2} rotationIntensity={0.35} floatIntensity={1.1}>
         <mesh
           ref={body}
@@ -126,11 +134,11 @@ function Mascot() {
           <sphereGeometry args={[1, 64, 64]} />
           <MeshDistortMaterial
             ref={material}
-            color={LIME}
-            roughness={0.25}
-            metalness={0.05}
-            emissive={LIME}
-            emissiveIntensity={0.18}
+            color={CORAL}
+            roughness={0.32}
+            metalness={0.02}
+            emissive={CORAL_DEEP}
+            emissiveIntensity={0.15}
             distort={hovered ? 0.42 : 0.28}
             speed={2}
           />
@@ -148,21 +156,21 @@ function Mascot() {
       <Float speed={1.4} rotationIntensity={0.6} floatIntensity={0.4}>
         <mesh rotation={[Math.PI / 2.4, 0.4, 0]}>
           <torusGeometry args={[3.1, 0.012, 12, 128]} />
-          <meshBasicMaterial color={LIME} transparent opacity={0.6} />
+          <meshBasicMaterial color={CORAL_DEEP} transparent opacity={0.55} />
         </mesh>
         <mesh rotation={[Math.PI / 1.7, -0.6, 0.4]}>
           <torusGeometry args={[3.6, 0.008, 12, 128]} />
-          <meshBasicMaterial color={BLUSH} transparent opacity={0.45} />
+          <meshBasicMaterial color={AMBER} transparent opacity={0.45} />
         </mesh>
       </Float>
 
       <Sparkles
-        count={70}
+        count={60}
         scale={7}
-        size={2.2}
+        size={2}
         speed={0.4}
-        color={LIME}
-        opacity={0.6}
+        color={AMBER}
+        opacity={0.5}
       />
     </group>
   );
@@ -180,10 +188,10 @@ export default function HeroScene() {
       style={{ background: "transparent" }}
     >
       <Suspense fallback={null}>
-        <ambientLight intensity={0.7} />
-        <directionalLight position={[4, 6, 5]} intensity={1.6} color="#ffffff" />
-        <pointLight position={[-6, -3, -2]} intensity={2.4} color={BLUSH} />
-        <pointLight position={[5, -2, 3]} intensity={1.6} color={LIME} />
+        <ambientLight intensity={0.85} />
+        <directionalLight position={[4, 6, 5]} intensity={1.5} color="#fff7ee" />
+        <pointLight position={[-6, -3, -2]} intensity={2} color={AMBER} />
+        <pointLight position={[5, -2, 3]} intensity={1.4} color={CORAL_DEEP} />
         <Mascot />
       </Suspense>
     </Canvas>

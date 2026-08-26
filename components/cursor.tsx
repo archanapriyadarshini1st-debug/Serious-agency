@@ -41,19 +41,20 @@ export function Cursor() {
     <div className="pointer-events-none fixed inset-0 z-[120] hidden md:block" aria-hidden>
       {/* trailing ring */}
       <motion.div
-        className="absolute rounded-full border border-lime/70"
+        className="absolute rounded-full border border-ink/40"
         style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
         animate={{
           width: variant === "view" ? 96 : variant === "hover" ? 56 : 34,
           height: variant === "view" ? 96 : variant === "hover" ? 56 : 34,
-          opacity: variant === "view" ? 0.9 : 1,
-          backgroundColor: variant === "view" ? "rgba(205,255,0,0.12)" : "rgba(205,255,0,0)",
+          opacity: variant === "view" ? 0.95 : 1,
+          backgroundColor:
+            variant === "view" ? "rgba(204,120,92,0.14)" : "rgba(204,120,92,0)",
         }}
         transition={{ type: "spring", stiffness: 260, damping: 22 }}
       />
       {/* dot */}
       <motion.div
-        className="absolute h-1.5 w-1.5 rounded-full bg-lime"
+        className="absolute h-1.5 w-1.5 rounded-full bg-coral"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
       />
       {variant === "view" && (
