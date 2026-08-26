@@ -88,7 +88,7 @@ export function Studio() {
       <div className="mx-auto max-w-7xl px-5 py-28 md:px-10 md:py-36">
         <Reveal>
           <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-coral-deep">
-            03 — The Studio
+            04 — The Studio
           </p>
         </Reveal>
 

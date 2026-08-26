@@ -11,12 +11,12 @@ import { Suspense, useMemo, useRef, useState } from "react";
 import type { Group, Mesh, Points } from "three";
 import * as THREE from "three";
 
-const CORAL = "#cc785c";
-const CORAL_DEEP = "#a9583e";
+const CERAMIC = "#f7f0e6";
+const REFL = "#ffd9c4";
+const CERAMIC_SHADE = "#e8dccb";
 const AMBER = "#e8a55a";
 const TEAL = "#5db8a6";
 const INK = "#141413";
-const CREAM = "#faf9f5";
 
 /* ------------------------------- particles -------------------------------- */
 
@@ -192,7 +192,7 @@ function Eye({
       </mesh>
       <mesh position={[0.08, 0.14, 0.28]} scale={0.32}>
         <sphereGeometry args={[0.3, 16, 16]} />
-        <meshBasicMaterial color={CREAM} />
+        <meshBasicMaterial color={CERAMIC} />
       </mesh>
       <mesh position={[0.4 * side, -0.34, -0.1]} scale={0.5}>
         <sphereGeometry args={[0.4, 24, 24]} />
@@ -252,11 +252,11 @@ function Mascot() {
           <sphereGeometry args={[1, 64, 64]} />
           <MeshDistortMaterial
             ref={material}
-            color={CORAL}
-            roughness={0.32}
-            metalness={0.02}
-            emissive={CORAL_DEEP}
-            emissiveIntensity={0.15}
+            color={CERAMIC}
+            roughness={0.28}
+            metalness={0.06}
+            emissive={CERAMIC_SHADE}
+            emissiveIntensity={0.22}
             distort={hovered ? 0.42 : 0.28}
             speed={2}
           />
@@ -284,20 +284,20 @@ export default function HeroScene() {
       style={{ background: "transparent" }}
     >
       <Suspense fallback={null}>
-        <ambientLight intensity={0.85} />
-        <directionalLight position={[4, 6, 5]} intensity={1.5} color="#fff7ee" />
-        <pointLight position={[-6, -3, -2]} intensity={2} color={AMBER} />
-        <pointLight position={[5, -2, 3]} intensity={1.4} color={CORAL_DEEP} />
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[4, 6, 5]} intensity={1.6} color="#fffaf2" />
+        <pointLight position={[-6, -3, -2]} intensity={2.2} color={REFL} />
+        <pointLight position={[5, -2, 3]} intensity={1.5} color={INK} />
 
         <Particles />
         <Mascot />
         <Orb position={[-3.6, 1.6, -1.6]} color={AMBER} scale={0.42} distort={0.35} speed={2.2} />
         <Orb position={[3.7, -1.5, -1.2]} color={TEAL} scale={0.5} distort={0.3} speed={1.7} />
         <Orb position={[3.2, 1.8, -2.2]} color={INK} scale={0.3} distort={0.25} speed={2.6} />
-        <Orb position={[-3.4, -1.7, -1.8]} color={CORAL} scale={0.36} distort={0.32} speed={1.9} />
+        <Orb position={[-3.4, -1.7, -1.8]} color={CERAMIC} scale={0.36} distort={0.32} speed={1.9} />
 
-        <Ring radius={3.1} color={CORAL_DEEP} opacity={0.5} />
-        <Ring radius={3.6} color={AMBER} opacity={0.35} tilt={[Math.PI / 1.7, -0.6, 0.4]} speed={-0.18} />
+        <Ring radius={3.1} color={INK} opacity={0.45} />
+        <Ring radius={3.6} color={AMBER} opacity={0.4} tilt={[Math.PI / 1.7, -0.6, 0.4]} speed={-0.18} />
 
         <Sparkles count={60} scale={7} size={2} speed={0.4} color={AMBER} opacity={0.5} />
         <ContactShadows

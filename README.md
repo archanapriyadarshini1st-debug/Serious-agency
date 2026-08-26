@@ -27,9 +27,19 @@ Design decisions were guided by:
 | 3D | Three.js + React Three Fiber + drei (lazy-loaded, client-only) |
 | Fonts | Self-hosted Source Serif 4 (display), Inter (body), JetBrains Mono |
 
+## Design DNA sources (web-clone skill)
+
+Applied with the **web-clone skill** methodology (real-source-first, design
+DNA kept while content is ours):
+
+| Source | DNA extracted | Applied as |
+| --- | --- | --- |
+| **k95.it** (Studio K95) | Bold color-block hero, chrome 3D centerpiece, work cards orbiting it, RINGS/SPIRAL mode toggle, rotating circular badge, bottom meta strip, giant type index with hover previews | Hero: coral block + ceramic Blip + orbiting work cards + Rings/Spiral toggle + badge + meta strip. Work: huge outlined serif index with cursor-following image preview |
+| **beautiful-imperfections.com** (Wabi-Sabi) | Warm paper canvas, kinetic giant serif type, scattered floating shards with parallax, cursor "Trail Effect", narrative scroll, four principles | Manifesto with scattered shards, ink cursor trail, Principles horizontal-scroll gallery (Clarity/Honesty/Space/Craft, wabi-sabi names) |
+
 ## What's inside
 
-- **Anthropomorphic UI** — "Blip", a clay-morphing 3D mascot with
+- **Anthropomorphic UI** — "Blip", a ceramic 3D mascot with
   cursor-tracking eyes, blinking, a smile and distort-on-hover; plus a CSS
   mascot cameo in the Studio section.
 - **GSAP-driven preloader** — word mask reveal → sub line → growing progress

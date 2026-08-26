@@ -27,7 +27,7 @@ export function Lab() {
           <div>
             <Reveal>
               <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-coral-deep">
-                02 — The Lab
+                03 — The Lab
               </p>
             </Reveal>
             <h2 className="display-serif text-6xl text-ink sm:text-7xl md:text-8xl">

@@ -251,6 +251,22 @@ html.lenis body {
   }
 }
 
+/* orbital system — container revolves, cards counter-rotate to stay upright */
+.orbit-ring {
+  animation: spin 90s linear infinite;
+}
+.orbit-spin {
+  animation: orbit-spin 90s linear infinite;
+}
+.orbit-reverse {
+  animation-direction: reverse;
+}
+@keyframes orbit-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 /* pulsing availability dot */
 .pulse-dot {
   position: relative;
@@ -372,7 +388,9 @@ html.lenis body {
   .rotate-slow,
   .grain::after,
   .mascot-blob,
-  .mascot-eye {
+  .mascot-eye,
+  .orbit-ring,
+  .orbit-spin {
     animation: none !important;
   }
 }
