@@ -78,7 +78,7 @@ export function Principles() {
           <Reveal>
             <div>
               <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-coral-deep">
-                07 — Principles
+                04 — Principles
               </p>
               <h2 className="display-serif text-5xl text-ink sm:text-6xl md:text-7xl">
                 Four principles,

@@ -1,8 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValue, useSpring } from "motion/react";
-import { useState } from "react";
 import { Reveal, SplitText } from "@/components/ui/motion";
 import { Marquee } from "@/components/ui/marquee";
 
@@ -11,69 +9,24 @@ type Project = {
   category: string;
   year: string;
   img: string;
-  tags: string[];
 };
 
 const PROJECTS: Project[] = [
-  {
-    title: "Aero Dynamics",
-    category: "Web Platform · SaaS",
-    year: "2026",
-    img: "/work/aero.jpg",
-    tags: ["UI/UX", "WebGL"],
-  },
-  {
-    title: "Kinetiq",
-    category: "Brand Identity",
-    year: "2026",
-    img: "/work/kinetiq.jpg",
-    tags: ["Branding", "3D"],
-  },
-  {
-    title: "Loom",
-    category: "E-Commerce",
-    year: "2025",
-    img: "/work/loom.jpg",
-    tags: ["Product", "Motion"],
-  },
-  {
-    title: "Vitalis",
-    category: "Health Tech",
-    year: "2025",
-    img: "/work/vitalis.jpg",
-    tags: ["Product", "AI"],
-  },
-  {
-    title: "NORTHWAVE",
-    category: "Campaign",
-    year: "2025",
-    img: "/work/northwave.jpg",
-    tags: ["Campaign", "Film"],
-  },
-  {
-    title: "Mono",
-    category: "Developer Portfolio",
-    year: "2024",
-    img: "/work/mono.jpg",
-    tags: ["Web Design", "Dev"],
-  },
+  { title: "Aero Dynamics", category: "Web Platform · SaaS", year: "2026", img: "/work/aero.jpg" },
+  { title: "Kinetiq", category: "Brand Identity", year: "2026", img: "/work/kinetiq.jpg" },
+  { title: "Loom", category: "E-Commerce", year: "2025", img: "/work/loom.jpg" },
+  { title: "Vitalis", category: "Health Tech", year: "2025", img: "/work/vitalis.jpg" },
+  { title: "NORTHWAVE", category: "Campaign", year: "2025", img: "/work/northwave.jpg" },
+  { title: "Mono", category: "Developer Portfolio", year: "2024", img: "/work/mono.jpg" },
 ];
 
-/** K95-style giant type index with cursor-following preview. */
+/**
+ * Editorial project index — K95 giant type DNA.
+ * Inline preview (no fixed positioning) so nothing ever collides.
+ */
 export function Work() {
-  const [active, setActive] = useState<number | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 160, damping: 22, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 160, damping: 22, mass: 0.6 });
-
-  const onMove = (e: React.PointerEvent) => {
-    x.set(e.clientX);
-    y.set(e.clientY);
-  };
-
   return (
-    <section id="work" className="relative bg-canvas" onPointerMove={onMove}>
+    <section id="work" className="relative bg-surface">
       <div className="mx-auto max-w-7xl px-5 py-28 md:px-10 md:py-36">
         <div className="mb-14 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between">
           <div>
@@ -91,73 +44,61 @@ export function Work() {
           </div>
           <Reveal delay={0.15}>
             <p className="max-w-xs text-sm leading-relaxed text-muted md:text-right">
-              Hover a title to preview the case. Full archive available on
-              request — every project shipped on time, on budget, measured.
+              Every project shipped on time, on budget and measured. Full
+              archive available on request.
             </p>
           </Reveal>
         </div>
 
-        <div className="flex flex-col" onPointerLeave={() => setActive(null)}>
+        <div className="flex flex-col">
           {PROJECTS.map((p, i) => (
-            <div
-              key={p.title}
-              onPointerEnter={() => setActive(i)}
-              className="group relative border-b border-hairline"
-            >
-              <a
-                href="#contact"
-                onClick={(e) => e.preventDefault()}
-                className="flex items-baseline justify-between gap-6 py-6 md:py-7"
-                aria-label={`View ${p.title} case study`}
-              >
-                <span className="flex items-baseline gap-5 md:gap-8">
+            <Reveal key={p.title} delay={Math.min(i * 0.05, 0.2)}>
+              <div className="group border-t border-ink/10 last:border-b">
+                <a
+                  href="#contact"
+                  onClick={(e) => e.preventDefault()}
+                  className="grid grid-cols-[auto_1fr_auto] items-center gap-5 py-6 md:grid-cols-[auto_1fr_auto_auto] md:gap-8 md:py-8"
+                  aria-label={`View ${p.title} case study`}
+                >
                   <span className="font-mono text-xs text-coral-deep">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="display-serif text-[9vw] font-bold leading-[1.05] tracking-tight text-stroke transition-[color,-webkit-text-stroke-color,transform] duration-300 group-hover:translate-x-3 group-hover:text-ink group-hover:[-webkit-text-stroke:0px] sm:text-[7vw] lg:text-[5.2rem]">
+
+                  <span className="display-serif text-[8vw] leading-[1.05] tracking-tight transition-[transform,color] duration-300 group-hover:translate-x-2 group-hover:text-coral-deep sm:text-[5.5vw] lg:text-[3.6rem]">
                     {p.title}
                   </span>
-                </span>
-                <span className="hidden shrink-0 text-right font-mono text-[10px] uppercase tracking-[0.2em] text-muted md:block">
-                  {p.category}
-                  <br />
-                  {p.year}
-                </span>
-              </a>
-            </div>
+
+                  {/* inline preview — transform/opacity only */}
+                  <span className="relative hidden h-24 w-36 shrink-0 overflow-hidden rounded-xl border border-ink/10 shadow-[0_14px_30px_-14px_rgba(20,20,19,0.4)] md:block">
+                    <Image
+                      src={p.img}
+                      alt=""
+                      fill
+                      sizes="144px"
+                      className="object-cover transition-[transform,opacity] duration-500 opacity-0 scale-90 rotate-3 group-hover:scale-100 group-hover:rotate-0 group-hover:opacity-100"
+                    />
+                  </span>
+
+                  <span className="hidden text-right font-mono text-[10px] uppercase tracking-[0.2em] text-muted md:block">
+                    {p.category}
+                    <br />
+                    {p.year}
+                  </span>
+
+                  <span className="grid h-10 w-10 place-items-center justify-self-end rounded-full border border-ink/15 text-ink transition-[transform,background-color,color] duration-300 group-hover:rotate-45 group-hover:border-coral group-hover:bg-coral group-hover:text-canvas">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                      <path d="M1 13L13 1M13 1H4M13 1V10" stroke="currentColor" strokeWidth="1.4" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
 
-      {/* cursor-following preview */}
-      <motion.div
-        style={{ x: sx, y: sy }}
-        className="pointer-events-none fixed z-[80] hidden h-52 w-64 md:block"
-        aria-hidden
-      >
-        <motion.div
-          animate={{
-            opacity: active !== null ? 1 : 0,
-            rotate: active !== null ? -5 : 0,
-            scale: active !== null ? 1 : 0.8,
-          }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute -translate-x-1/2 -translate-y-[110%] overflow-hidden rounded-xl border border-ink/10 bg-dark shadow-[0_24px_48px_-16px_rgba(20,20,19,0.45)]"
-        >
-          {active !== null && (
-            <Image
-              src={PROJECTS[active].img}
-              alt=""
-              fill
-              sizes="256px"
-              className="object-cover"
-            />
-          )}
-        </motion.div>
-      </motion.div>
-
       {/* awards ticker */}
-      <div className="border-y border-hairline bg-surface py-5">
+      <div className="border-y border-ink/10 bg-canvas py-5">
         <Marquee duration={24} pauseOnHover>
           {["Awwwards SOTD ×3", "FWA of the Day ×2", "CSSDA Best UI", "Webby Nominee", "Dribbble Team of the Year"].map(
             (a) => (

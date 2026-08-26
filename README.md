@@ -1,82 +1,74 @@
 # Serious® — A digital studio for serious brands
 
-An award-grade, heavily animated agency website, designed in an
-**Anthropic-morphism** language: warm cream canvas (`#faf9f5`), terracotta
-clay surfaces (`#cc785c`), dark umber product panels (`#181715`) — the
-Anthropic DESIGN.md token system fused with **claymorphism** (soft dual
-shadows, pressed/raised states, puffy rounded orbs).
+A clean, rebuilt agency site. One design system, one 3D scene, consistent
+section rhythm — no overlapping layers, no competing animation systems.
 
-Design decisions were guided by:
-- **ui-ux-pro-max** — 4.5:1 contrast, 44px touch targets, semantic tokens,
-  no emoji icons, loading feedback.
-- **awesome-design-md** — Anthropic's actual `DESIGN.md` (palette, type voice,
-  component patterns: coral CTA band, dark footer, serif display).
-- **Emil Kowalski's skills** — no `transition: all`, scale+opacity
-  entrances, custom easing curves, `:active` press states, context-aware
-  timing.
-- **taste-skill** — read: *agency landing → founders/designers, warm
-  humanist language, VARIANCE 8 · MOTION 8 · DENSITY 4, anti-slop*.
+Design language: **Anthropic-morphism** — warm cream canvas (`#faf9f5`),
+terracotta coral (`#cc785c`), ink (`#141413`), claymorphic surfaces, serif
+display voice (Source Serif 4), Inter body, JetBrains Mono.
 
-## Stack (all current, verified against npm)
+DNA borrowed (structure/interaction only, content is ours — per the
+web-clone skill methodology):
 
-| Layer | Library |
-| --- | --- |
-| Framework | Next.js 16 (App Router, Turbopack) + React 19 + TypeScript |
-| Styling | Tailwind CSS v4 (CSS-first `@theme` design tokens) + claymorphism CSS |
-| Animation | Motion (Framer Motion successor), GSAP + ScrollTrigger, Lenis smooth scroll |
-| 3D | Three.js + React Three Fiber + drei (lazy-loaded, client-only) |
-| Fonts | Self-hosted Source Serif 4 (display), Inter (body), JetBrains Mono |
-
-## Design DNA sources (web-clone skill)
-
-Applied with the **web-clone skill** methodology (real-source-first, design
-DNA kept while content is ours):
-
-| Source | DNA extracted | Applied as |
+| Source | DNA | Applied as |
 | --- | --- | --- |
-| **k95.it** (Studio K95) | Bold color-block hero, chrome 3D centerpiece, work cards orbiting it, RINGS/SPIRAL mode toggle, rotating circular badge, bottom meta strip, giant type index with hover previews | Hero: coral block + ceramic Blip + orbiting work cards + Rings/Spiral toggle + badge + meta strip. Work: huge outlined serif index with cursor-following image preview |
-| **beautiful-imperfections.com** (Wabi-Sabi) | Warm paper canvas, kinetic giant serif type, scattered floating shards with parallax, cursor "Trail Effect", narrative scroll, four principles | Manifesto with scattered shards, ink cursor trail, Principles horizontal-scroll gallery (Clarity/Honesty/Space/Craft, wabi-sabi names) |
+| k95.it | Bold color-block hero, 3D centerpiece, giant outlined type index, bottom meta strip | Coral hero with ceramic Blip 3D in a clay frame + editorial type rows |
+| beautiful-imperfections.com | Warm paper canvas, kinetic serif statements, scattered parallax shards | Belief statement section with drifting shards |
 
-## What's inside
+## Page architecture
 
-- **Anthropomorphic UI** — "Blip", a ceramic 3D mascot with
-  cursor-tracking eyes, blinking, a smile and distort-on-hover; plus a CSS
-  mascot cameo in the Studio section.
-- **GSAP-driven preloader** — word mask reveal → sub line → growing progress
-  bar with 000→100 counter → fade → curtain lift. No per-frame React state.
-- **Custom cursor** (dot + trailing ring, contextual `view`/`hover` states,
-  disabled on touch).
-- **Lenis smooth scroll** wired into GSAP's ticker + ScrollTrigger.
-- **Pinned scrubbed manifesto** with blur/fade paragraph choreography.
-- **Scroll-scrubbed parallax** project artwork + GSAP hover timelines.
-- **Scroll-velocity marquees**, claymorphic bento grid, coral stats band,
-  process timeline, magnetic buttons, grain overlay, mobile menu.
-- Accessibility: `prefers-reduced-motion` respected everywhere (Lenis,
-  motion, GSAP, marquees, 3D, preloader). Contrast-checked per WCAG AA.
-- SEO metadata + custom `icon.svg` favicon.
+```
+Hero        — coral block, split-reveal type, Blip 3D, stats, services marquee
+01 Belief   — wabi-sabi editorial statement + drifting shards
+02 Work     — editorial type index with inline hover previews
+03 Capabilities — clay bento grid with spotlight cards
+04 Principles — pinned horizontal-scroll gallery (Clarity/Honesty/Space/Craft)
+05 Process  — timeline with scroll-drawn line
+06 Testimonials — rotating quotes + client marquee
+07 FAQ      — accessible springy accordion
+08 Contact  — big CTA, rotating badge, dark footer
+```
+
+## Stack (all current)
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 (tokens via `@theme`)
+· Motion 13 · GSAP + ScrollTrigger · Lenis · Three.js + R3F + drei
+· Self-hosted Source Serif 4 / Inter / JetBrains Mono.
+
+## Reliability decisions
+
+- One lazy-loaded 3D canvas, client-only, wrapped in an error boundary with
+  a CSS mascot fallback.
+- Preloader driven by `setInterval` + CSS transitions — rAF-independent,
+  watchdogs guarantee it can never get stuck.
+- No absolute-positioned hero layers; hero is a clean two-column grid.
+- Work previews are inline (transform/opacity only) — no fixed-position
+  overlays that can collide.
+- `prefers-reduced-motion` respected across every animation system.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production
+npm run build
 npm run start
 ```
 
 ## Structure
 
 ```
-app/            # layout, page, fonts, globals.css (design tokens + clay)
+app/            # layout, page, fonts, globals.css
 components/
-  cursor.tsx    # custom cursor
-  nav.tsx       # fixed nav + mobile menu + scroll progress
-  preloader.tsx # GSAP intro (bar + counter + curtain)
-  sections/     # hero, work, studio, capabilities, stats, process, contact
-  three/        # R3F hero scene (Blip mascot)
-  ui/           # motion primitives: Reveal, SplitText, Magnetic, Marquee
-lib/            # gsap registration + Lenis provider
-public/work/    # generated project artwork
+  cursor.tsx  nav.tsx  preloader.tsx
+  sections/       # hero, manifesto, work, capabilities, principles,
+                  # process, testimonials, faq, contact
+  three/          # HeroScene (Blip) + SceneCanvas (boundary)
+  reactbits/      # SpotlightCard, Accordion
+  ui/             # Reveal, SplitText, Magnetic, Marquee
+hooks/          # use-media-query (SSR-safe)
+lib/            # gsap + Lenis provider
+public/work/    # project artwork
 ```
 
 © 2026 Serious Studio.

@@ -34,7 +34,7 @@ export function Faq() {
           <div>
             <Reveal>
               <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-coral-deep">
-                09 — FAQ
+                07 — FAQ
               </p>
             </Reveal>
             <h2 className="display-serif text-6xl text-ink sm:text-7xl">

@@ -1,42 +1,36 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Serious® — design tokens, adapted from Anthropic's DESIGN.md        */
-/* (warm cream canvas, terracotta clay, dark umber product surfaces)   */
-/* + claymorphism depth system.                                        */
+/* Serious® — design tokens (Anthropic-style warm system)              */
 /* ------------------------------------------------------------------ */
 
 @theme {
   /* palette */
   --color-canvas: #faf9f5;
-  --color-surface: #efe9de;
+  --color-surface: #f2ede3;
   --color-surface-strong: #e8e0d2;
   --color-ink: #141413;
   --color-body: #3d3d3a;
   --color-muted: #6c6a64;
   --color-muted-soft: #8e8b82;
-  --color-hairline: #e6dfd8;
+  --color-hairline: #e0d8ca;
   --color-coral: #cc785c;
   --color-coral-deep: #a9583e;
   --color-dark: #181715;
   --color-dark-2: #252320;
-  --color-dark-3: #1f1e1b;
   --color-on-dark: #faf9f5;
   --color-on-dark-soft: #a09d96;
   --color-teal: #5db8a6;
   --color-amber: #e8a55a;
 
   /* type */
-  --font-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-source-serif), Georgia, serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* motion */
   --ease-snap: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* misc */
-  --radius-shell: 1.75rem;
 }
 
 /* ---------------------------------- base ---------------------------------- */
@@ -83,7 +77,7 @@ body {
   background: var(--color-coral);
 }
 
-/* lenis recommended styles */
+/* lenis */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -104,20 +98,16 @@ html.lenis body {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 0.98;
+  line-height: 1.02;
 }
 
 .text-stroke {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(20, 20, 19, 0.22);
+  -webkit-text-stroke: 1.5px rgba(20, 20, 19, 0.24);
 }
 .text-stroke-dark {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(250, 249, 245, 0.25);
-}
-.text-stroke-muted {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-muted-soft);
+  -webkit-text-stroke: 1.5px rgba(250, 249, 245, 0.28);
 }
 
 /* ------------------------------- claymorphism ----------------------------- */
@@ -131,21 +121,6 @@ html.lenis body {
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.clay-deep {
-  background: linear-gradient(145deg, #f8f3ea 0%, #efe9de 50%, #e8e0d2 100%);
-  border: 1px solid rgba(20, 20, 19, 0.06);
-  box-shadow:
-    8px 8px 20px rgba(101, 89, 73, 0.18),
-    -6px -6px 16px rgba(255, 255, 255, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-.clay-press {
-  box-shadow:
-    inset 7px 7px 16px rgba(101, 89, 73, 0.14),
-    inset -5px -5px 14px rgba(255, 255, 255, 0.85);
-}
-
 .clay-orb {
   background: radial-gradient(circle at 32% 28%, #fff6ec 0%, #f2e2d2 45%, #e9cdb9 100%);
   border: 1px solid rgba(20, 20, 19, 0.05);
@@ -153,15 +128,6 @@ html.lenis body {
     14px 14px 32px rgba(101, 89, 73, 0.2),
     -10px -10px 26px rgba(255, 255, 255, 0.95),
     inset 0 2px 2px rgba(255, 255, 255, 0.9);
-}
-
-.clay-shadow {
-  background: linear-gradient(145deg, #faf9f5, #f2ede3);
-  border: 1px solid rgba(20, 20, 19, 0.05);
-  box-shadow:
-    8px 8px 22px rgba(101, 89, 73, 0.12),
-    -6px -6px 18px rgba(255, 255, 255, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* -------------------------------- buttons --------------------------------- */
@@ -206,10 +172,9 @@ html.lenis body {
   z-index: 90;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity: 0.04;
+  opacity: 0.035;
   animation: grain 8s steps(10) infinite;
 }
-
 @keyframes grain {
   0%, 100% { transform: translate(0, 0); }
   10% { transform: translate(-5%, -8%); }
@@ -244,6 +209,7 @@ html.lenis body {
 /* rotating badge */
 .rotate-slow {
   animation: spin 14s linear infinite;
+  transform-origin: center;
 }
 @keyframes spin {
   to {
@@ -251,23 +217,7 @@ html.lenis body {
   }
 }
 
-/* orbital system — container revolves, cards counter-rotate to stay upright */
-.orbit-ring {
-  animation: spin 90s linear infinite;
-}
-.orbit-spin {
-  animation: orbit-spin 90s linear infinite;
-}
-.orbit-reverse {
-  animation-direction: reverse;
-}
-@keyframes orbit-spin {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-/* pulsing availability dot */
+/* pulsing dot */
 .pulse-dot {
   position: relative;
   display: inline-block;
@@ -285,21 +235,15 @@ html.lenis body {
   80%, 100% { transform: scale(2.4); opacity: 0; }
 }
 
-/* card shell (flat, light) */
-.shell {
-  border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-shell);
-}
-
-/* anthropomorphic mascot (CSS) */
+/* anthropomorphic mascot (CSS fallback) */
 .mascot-blob {
   position: relative;
-  background: radial-gradient(circle at 32% 26%, #f6a184 0%, #cc785c 60%, #b96a4e 100%);
+  background: radial-gradient(circle at 32% 26%, #f8e2d2 0%, #e9c3ab 55%, #d9a98c 100%);
   border-radius: 42% 58% 55% 45% / 50% 46% 54% 50%;
   box-shadow:
-    12px 12px 26px rgba(101, 89, 73, 0.22),
-    -8px -8px 20px rgba(255, 255, 255, 0.85),
-    inset 0 2px 3px rgba(255, 255, 255, 0.55);
+    12px 12px 26px rgba(101, 89, 73, 0.25),
+    -8px -8px 20px rgba(255, 255, 255, 0.8),
+    inset 0 2px 3px rgba(255, 255, 255, 0.6);
   animation: blob-morph 7s ease-in-out infinite;
 }
 @keyframes blob-morph {
@@ -332,9 +276,6 @@ html.lenis body {
   border-radius: 0 0 999px 999px;
   transform: translateX(-50%);
 }
-.group:hover .mascot-blob {
-  animation-duration: 2.4s;
-}
 
 /* -------------------------------- preloader ------------------------------- */
 
@@ -345,7 +286,6 @@ html.lenis body {
 .pre-root[data-done="true"] {
   transform: translateY(-100%);
 }
-
 .pre-word {
   display: inline-block;
   transform: translateY(130%) rotate(4deg);
@@ -359,7 +299,6 @@ html.lenis body {
     transform: translateY(0) rotate(0);
   }
 }
-
 .pre-sub {
   opacity: 0;
   transform: translateY(12px);
@@ -371,7 +310,6 @@ html.lenis body {
     transform: translateY(0);
   }
 }
-
 .pre-body {
   transition:
     opacity 0.35s var(--ease-out-expo),
@@ -382,15 +320,13 @@ html.lenis body {
   transform: translateY(-16px);
 }
 
-/* reduced motion: kill ambient loops */
+/* reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .rotate-slow,
   .grain::after,
   .mascot-blob,
-  .mascot-eye,
-  .orbit-ring,
-  .orbit-spin {
+  .mascot-eye {
     animation: none !important;
   }
 }
