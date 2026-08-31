@@ -103,6 +103,32 @@ body {
   .field[aria-invalid="true"] { border-color: var(--color-ember); }
 }
 
+/* ---- scroll-open MacBook preview ---- */
+.laptop-intro { perspective: 1400px; }
+.laptop-stage { perspective: 1400px; }
+.laptop-assembly { transform-style: preserve-3d; filter: drop-shadow(0 40px 45px rgba(8, 28, 87, 0.18)); }
+.laptop-screen {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 16 / 10;
+  padding: 1.2% 1.2% 0.9%;
+  border: 1px solid rgba(10, 27, 63, 0.22);
+  border-radius: 1.1rem 1.1rem 0.28rem 0.28rem;
+  background: #c5d0df;
+  transform: rotateX(-86deg);
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55), 0 -10px 30px rgba(18, 70, 229, 0.08);
+}
+.laptop-camera { position: absolute; left: 50%; top: 0.45rem; z-index: 3; width: 0.32rem; height: 0.32rem; transform: translateX(-50%); border-radius: 999px; background: #324258; }
+.laptop-display { height: 100%; overflow: hidden; border-radius: 0.55rem 0.55rem 0.12rem 0.12rem; background: var(--color-ink); }
+.laptop-browserbar { display: flex; align-items: center; height: 7%; padding: 0 1rem; background: #dbe4ef; }
+.browser-dot { width: 0.32rem; height: 0.32rem; margin-right: 0.28rem; border-radius: 999px; }
+.laptop-site-preview { height: 93%; }
+.laptop-base { position: relative; z-index: 1; height: 1.05rem; margin: 0 -6%; border: 1px solid rgba(10, 27, 63, 0.2); border-radius: 0 0 1.1rem 1.1rem; background: linear-gradient(#dce5ef, #aebdce); box-shadow: 0 8px 0 -3px #9cacc0, 0 14px 18px rgba(8, 28, 87, 0.18); }
+.laptop-notch { position: absolute; left: 50%; top: 0; width: 13%; height: 0.25rem; transform: translateX(-50%); border-radius: 0 0 0.45rem 0.45rem; background: #a3b2c4; }
+@media (max-width: 640px) { .laptop-screen { border-radius: 0.6rem 0.6rem 0.15rem 0.15rem; } .laptop-base { height: 0.7rem; } .laptop-browserbar { padding: 0 0.55rem; } }
+
 /* ---- typewriter copy ---- */
 .typewriter-copy::after {
   content: "▋";

@@ -15,6 +15,80 @@ const BARS = [
   { h: "72%", w: "17%", c: "#3e7bfa", d: 0.58, e: "expo.out", tag: "SYS.04" },
 ];
 
+function LaptopIntro() {
+  const root = useRef<HTMLElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const rootEl = root.current;
+    const screen = screenRef.current;
+    const content = contentRef.current;
+    if (!rootEl || !screen || !content) return;
+
+    if (prefersReduced()) {
+      gsap.set(screen, { rotateX: 0 });
+      gsap.set(content, { opacity: 1 });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: rootEl,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.15,
+          pin: ".laptop-stage",
+        },
+      })
+        .to(screen, { rotateX: 0, duration: 0.62, ease: "power2.out" }, 0)
+        .to(content, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.42);
+    }, rootEl);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section ref={root} className="laptop-intro relative h-[190svh] bg-ink" aria-label="AutomateX website preview">
+      <div className="laptop-stage flex h-screen items-center justify-center overflow-hidden px-5 pt-16">
+        <div className="laptop-assembly w-full max-w-5xl">
+          <div className="laptop-screen" ref={screenRef}>
+            <div className="laptop-camera" />
+            <div className="laptop-display">
+              <div className="laptop-browserbar">
+                <span className="browser-dot bg-red" /><span className="browser-dot bg-red-hot" /><span className="browser-dot bg-ember" />
+                <span className="ml-4 truncate text-[9px] tracking-[0.16em] text-bone-mute">automatex.studio</span>
+              </div>
+              <div ref={contentRef} className="laptop-site-preview translate-y-3 opacity-0">
+                <div className="flex items-center justify-between border-b border-line px-4 py-3 md:px-8 md:py-5">
+                  <span className="font-display text-base text-bone md:text-2xl">AUTOMATEX<span className="text-red">.</span></span>
+                  <span className="mono-label text-[7px] text-bone-mute">Intelligent automation studio</span>
+                </div>
+                <div className="grid min-h-[28rem] gap-5 px-5 py-8 md:grid-cols-[1.1fr_0.9fr] md:px-10 md:py-12">
+                  <div>
+                    <p className="mono-label mb-4 text-red">AutomateX — Intelligent Automation Studio</p>
+                    <h2 className="font-display text-5xl leading-[0.9] text-bone md:text-8xl">Replace<br /><span className="text-red">Busywork</span><br />With Intelligence.</h2>
+                    <p className="mt-6 max-w-md text-xs leading-relaxed text-bone-dim md:text-sm">AI agents and automation systems that run your repetitive operations end-to-end.</p>
+                  </div>
+                  <div className="flex items-end justify-end gap-2 pb-2 md:gap-3">
+                    <span className="h-24 w-10 bg-blood md:h-48 md:w-16" /><span className="h-36 w-12 bg-red md:h-64 md:w-20" /><span className="h-20 w-9 bg-red-hot md:h-36 md:w-14" /><span className="h-28 w-11 bg-ember md:h-52 md:w-18" />
+                  </div>
+                </div>
+                <div className="border-t border-line px-5 py-3 md:px-10"><span className="mono-label text-[7px] text-bone-mute">Scroll to explore the operation ↓</span></div>
+              </div>
+            </div>
+          </div>
+          <div className="laptop-base">
+            <div className="laptop-notch" />
+          </div>
+        </div>
+      </div>
+      <div className="pointer-events-none absolute bottom-10 left-0 right-0 text-center"><span className="mono-label text-bone-mute">Scroll to open</span></div>
+    </section>
+  );
+}
+
 function Hero() {
   const root = useRef<HTMLElement>(null);
   const barsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -540,6 +614,7 @@ function FinalCTA() {
 export default function Home() {
   return (
     <>
+      <LaptopIntro />
       <Hero />
       <Positioning />
       <CapabilityBand />
