@@ -41,26 +41,32 @@ function LaptopIntro() {
         .to(content, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.54);
       const previousOverflow = document.body.style.overflow;
       let unlocked = false;
-      let progress = 0;
+      let started = false;
 
-      // The opening is a deliberate, scroll-controlled moment. No page movement is
-      // allowed until the laptop has fully opened and the site preview is visible.
+      // The opening is a deliberate, scroll-controlled moment. The first downward
+      // gesture starts the complete 10-frame sequence and page movement stays locked
+      // until the final frame has been shown.
       document.body.style.overflow = "hidden";
-      const advance = (delta: number) => {
-        progress = Math.min(1, Math.max(0, progress + delta / 1050));
-        opening.progress(progress);
+      const finishOpening = () => {
+        unlocked = true;
+        document.body.style.overflow = previousOverflow;
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("touchmove", onTouchMove);
+      };
+      opening.eventCallback("onUpdate", () => {
+        const progress = opening.progress();
         frame.src = framePath(Math.min(10, Math.floor(progress * 10) + 1));
-        if (progress >= 1) {
-          unlocked = true;
-          document.body.style.overflow = previousOverflow;
-          window.removeEventListener("wheel", onWheel);
-          window.removeEventListener("touchmove", onTouchMove);
-        }
+      });
+      opening.eventCallback("onComplete", finishOpening);
+      const startOpening = (delta: number) => {
+        if (started || delta <= 0) return;
+        started = true;
+        opening.timeScale(0.58).play(0);
       };
       const onWheel = (event: WheelEvent) => {
         if (unlocked) return;
         event.preventDefault();
-        advance(event.deltaY);
+        startOpening(event.deltaY);
       };
       let lastTouch = 0;
       const onTouchStart = (event: TouchEvent) => { lastTouch = event.touches[0]?.clientY ?? 0; };
@@ -68,7 +74,7 @@ function LaptopIntro() {
         if (unlocked) return;
         event.preventDefault();
         const y = event.touches[0]?.clientY ?? lastTouch;
-        advance(lastTouch - y);
+        startOpening(lastTouch - y);
         lastTouch = y;
       };
       window.addEventListener("wheel", onWheel, { passive: false });
