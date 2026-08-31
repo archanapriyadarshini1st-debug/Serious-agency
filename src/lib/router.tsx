@@ -5,16 +5,19 @@ type RouterCtx = { path: string; navigate: (to: string) => void };
 
 const Ctx = createContext<RouterCtx>({ path: "/", navigate: () => {} });
 const InterceptCtx = createContext<React.MutableRefObject<Intercept | null>>({ current: null });
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+const appPath = (pathname: string) => pathname.startsWith(BASE) ? pathname.slice(BASE.length) || "/" : pathname;
+const browserPath = (path: string) => `${BASE}${path === "/" ? "/" : path}`;
 
 export function RouterProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState<string>(typeof window !== "undefined" ? window.location.pathname : "/");
+  const [path, setPath] = useState<string>(typeof window !== "undefined" ? appPath(window.location.pathname) : "/");
   const interceptRef = useRef<Intercept | null>(null);
 
   const navigate = useCallback(
     (to: string) => {
-      if (to === window.location.pathname) return;
+      if (to === appPath(window.location.pathname)) return;
       const commit = () => {
-        window.history.pushState({}, "", to);
+        window.history.pushState({}, "", browserPath(to));
         setPath(to);
       };
       if (interceptRef.current) interceptRef.current(to, commit);
@@ -24,7 +27,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => setPath(appPath(window.location.pathname));
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -63,7 +66,7 @@ export function Link({
     navigate(to);
   };
   return (
-    <a href={to} className={className} onClick={handle} aria-label={ariaLabel}>
+    <a href={browserPath(to)} className={className} onClick={handle} aria-label={ariaLabel}>
       {children}
     </a>
   );
