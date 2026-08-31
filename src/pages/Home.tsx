@@ -19,12 +19,15 @@ function LaptopIntro() {
   const root = useRef<HTMLElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const rootEl = root.current;
     const screen = screenRef.current;
     const content = contentRef.current;
-    if (!rootEl || !screen || !content) return;
+    const frame = frameRef.current;
+    if (!rootEl || !screen || !content || !frame) return;
+    const framePath = (index: number) => `${import.meta.env.BASE_URL}laptop-frames/frame-${String(index).padStart(2, "0")}.svg`;
 
     if (prefersReduced()) {
       gsap.set(screen, { rotateX: 0 });
@@ -46,6 +49,7 @@ function LaptopIntro() {
       const advance = (delta: number) => {
         progress = Math.min(1, Math.max(0, progress + delta / 1050));
         opening.progress(progress);
+        frame.src = framePath(Math.min(10, Math.floor(progress * 10) + 1));
         if (progress >= 1) {
           unlocked = true;
           document.body.style.overflow = previousOverflow;
@@ -86,7 +90,8 @@ function LaptopIntro() {
   return (
     <section ref={root} className="laptop-intro relative h-screen bg-ink" aria-label="AutomateX website preview">
       <div className="laptop-stage flex h-screen items-center justify-center overflow-hidden px-5 pt-16">
-        <div className="laptop-assembly w-full max-w-5xl">
+        <div className="laptop-assembly relative w-full max-w-5xl">
+          <img ref={frameRef} src={`${import.meta.env.BASE_URL}laptop-frames/frame-01.svg`} alt="MacBook opening to reveal the AutomateX website" className="laptop-frame-image pointer-events-none absolute inset-0 z-10 h-full w-full object-contain" />
           <div className="laptop-screen" ref={screenRef}>
             <div className="laptop-camera" />
             <div className="laptop-display">
