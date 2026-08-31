@@ -33,24 +33,58 @@ function LaptopIntro() {
     }
 
     const ctx = gsap.context(() => {
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: rootEl,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1.15,
-          pin: ".laptop-stage",
-        },
-      })
-        .to(screen, { rotateX: 0, duration: 0.62, ease: "power2.out" }, 0)
-        .to(content, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.42);
+      const opening = gsap.timeline({ paused: true })
+        .to(screen, { rotateX: 0, duration: 0.72, ease: "power2.out" }, 0)
+        .to(content, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.54);
+      const previousOverflow = document.body.style.overflow;
+      let unlocked = false;
+      let progress = 0;
+
+      // The opening is a deliberate, scroll-controlled moment. No page movement is
+      // allowed until the laptop has fully opened and the site preview is visible.
+      document.body.style.overflow = "hidden";
+      const advance = (delta: number) => {
+        progress = Math.min(1, Math.max(0, progress + delta / 1050));
+        opening.progress(progress);
+        if (progress >= 1) {
+          unlocked = true;
+          document.body.style.overflow = previousOverflow;
+          window.removeEventListener("wheel", onWheel);
+          window.removeEventListener("touchmove", onTouchMove);
+        }
+      };
+      const onWheel = (event: WheelEvent) => {
+        if (unlocked) return;
+        event.preventDefault();
+        advance(event.deltaY);
+      };
+      let lastTouch = 0;
+      const onTouchStart = (event: TouchEvent) => { lastTouch = event.touches[0]?.clientY ?? 0; };
+      const onTouchMove = (event: TouchEvent) => {
+        if (unlocked) return;
+        event.preventDefault();
+        const y = event.touches[0]?.clientY ?? lastTouch;
+        advance(lastTouch - y);
+        lastTouch = y;
+      };
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+
+      return () => {
+        document.body.style.overflow = previousOverflow;
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("touchstart", onTouchStart);
+        window.removeEventListener("touchmove", onTouchMove);
+        opening.kill();
+      };
     }, rootEl);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={root} className="laptop-intro relative h-[190svh] bg-ink" aria-label="AutomateX website preview">
+    <section ref={root} className="laptop-intro relative h-screen bg-ink" aria-label="AutomateX website preview">
       <div className="laptop-stage flex h-screen items-center justify-center overflow-hidden px-5 pt-16">
         <div className="laptop-assembly w-full max-w-5xl">
           <div className="laptop-screen" ref={screenRef}>
