@@ -178,7 +178,12 @@ function Positioning() {
       <Reveal><SectionTag index="01" label="What we actually do" /></Reveal>
       <div className="mt-10 max-w-5xl">
         <Reveal delay={0.05}>
-          <p className="text-2xl font-semibold leading-snug text-bone md:text-[2.6rem] md:leading-[1.2]">
+          <h2 className="font-display max-w-4xl text-5xl leading-[0.92] text-bone md:text-8xl">
+            Replace <span className="text-red">Busywork</span><br />With Intelligence.
+          </h2>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <p className="mt-10 text-2xl font-semibold leading-snug text-bone md:text-[2.6rem] md:leading-[1.2]">
             <Typewriter
               text="Most companies don't have a people problem. They have a process problem — thousands of small human keystrokes pretending to be work."
               highlight="process problem"
