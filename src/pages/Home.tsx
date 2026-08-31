@@ -15,125 +15,6 @@ const BARS = [
   { h: "72%", w: "17%", c: "#3e7bfa", d: 0.58, e: "expo.out", tag: "SYS.04" },
 ];
 
-function LaptopIntro() {
-  const root = useRef<HTMLElement>(null);
-  const screenRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    const rootEl = root.current;
-    const screen = screenRef.current;
-    const content = contentRef.current;
-    const frame = frameRef.current;
-    if (!rootEl || !screen || !content || !frame) return;
-    const framePath = (index: number) => `${import.meta.env.BASE_URL}laptop-frames/frame-${String(index).padStart(2, "0")}.png`;
-
-    if (prefersReduced()) {
-      gsap.set(screen, { rotateX: 0 });
-      gsap.set(content, { opacity: 1 });
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      const opening = gsap.timeline({ paused: true })
-        .to(screen, { rotateX: 0, duration: 0.72, ease: "power2.out" }, 0)
-        .to(content, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.54);
-      const previousOverflow = document.body.style.overflow;
-      let unlocked = false;
-      let started = false;
-
-      // The opening is a deliberate, scroll-controlled moment. The first downward
-      // gesture starts the complete 10-frame sequence and page movement stays locked
-      // until the final frame has been shown.
-      document.body.style.overflow = "hidden";
-      const finishOpening = () => {
-        unlocked = true;
-        document.body.style.overflow = previousOverflow;
-        window.removeEventListener("wheel", onWheel);
-        window.removeEventListener("touchmove", onTouchMove);
-      };
-      opening.eventCallback("onUpdate", () => {
-        const progress = opening.progress();
-        frame.src = framePath(Math.min(10, Math.floor(progress * 10) + 1));
-      });
-      opening.eventCallback("onComplete", finishOpening);
-      const startOpening = (delta: number) => {
-        if (started || delta <= 0) return;
-        started = true;
-        opening.timeScale(0.58).play(0);
-      };
-      const onWheel = (event: WheelEvent) => {
-        if (unlocked) return;
-        event.preventDefault();
-        startOpening(event.deltaY);
-      };
-      let lastTouch = 0;
-      const onTouchStart = (event: TouchEvent) => { lastTouch = event.touches[0]?.clientY ?? 0; };
-      const onTouchMove = (event: TouchEvent) => {
-        if (unlocked) return;
-        event.preventDefault();
-        const y = event.touches[0]?.clientY ?? lastTouch;
-        startOpening(lastTouch - y);
-        lastTouch = y;
-      };
-      window.addEventListener("wheel", onWheel, { passive: false });
-      window.addEventListener("touchstart", onTouchStart, { passive: true });
-      window.addEventListener("touchmove", onTouchMove, { passive: false });
-
-      return () => {
-        document.body.style.overflow = previousOverflow;
-        window.removeEventListener("wheel", onWheel);
-        window.removeEventListener("touchstart", onTouchStart);
-        window.removeEventListener("touchmove", onTouchMove);
-        opening.kill();
-      };
-    }, rootEl);
-
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <section ref={root} className="laptop-intro relative h-screen bg-ink" aria-label="AutomateX website preview">
-      <div className="laptop-stage flex h-screen items-center justify-center overflow-hidden px-5 pt-16">
-        <div className="laptop-assembly relative w-full max-w-5xl">
-          <img ref={frameRef} src={`${import.meta.env.BASE_URL}laptop-frames/frame-01.png`} alt="MacBook opening to reveal the AutomateX website" className="laptop-frame-image pointer-events-none absolute inset-0 z-10 h-full w-full object-contain" />
-          <div className="laptop-screen" ref={screenRef}>
-            <div className="laptop-camera" />
-            <div className="laptop-display">
-              <div className="laptop-browserbar">
-                <span className="browser-dot bg-red" /><span className="browser-dot bg-red-hot" /><span className="browser-dot bg-ember" />
-                <span className="ml-4 truncate text-[9px] tracking-[0.16em] text-bone-mute">automatex.studio</span>
-              </div>
-              <div ref={contentRef} className="laptop-site-preview translate-y-3 opacity-0">
-                <div className="flex items-center justify-between border-b border-line px-4 py-3 md:px-8 md:py-5">
-                  <span className="font-display text-base text-bone md:text-2xl">AUTOMATEX<span className="text-red">.</span></span>
-                  <span className="mono-label text-[7px] text-bone-mute">Intelligent automation studio</span>
-                </div>
-                <div className="grid min-h-[28rem] gap-5 px-5 py-8 md:grid-cols-[1.1fr_0.9fr] md:px-10 md:py-12">
-                  <div>
-                    <p className="mono-label mb-4 text-red">AutomateX — Intelligent Automation Studio</p>
-                    <h2 className="font-display text-5xl leading-[0.9] text-bone md:text-8xl">Replace<br /><span className="text-red">Busywork</span><br />With Intelligence.</h2>
-                    <p className="mt-6 max-w-md text-xs leading-relaxed text-bone-dim md:text-sm">AI agents and automation systems that run your repetitive operations end-to-end.</p>
-                  </div>
-                  <div className="flex items-end justify-end gap-2 pb-2 md:gap-3">
-                    <span className="h-24 w-10 bg-blood md:h-48 md:w-16" /><span className="h-36 w-12 bg-red md:h-64 md:w-20" /><span className="h-20 w-9 bg-red-hot md:h-36 md:w-14" /><span className="h-28 w-11 bg-ember md:h-52 md:w-18" />
-                  </div>
-                </div>
-                <div className="border-t border-line px-5 py-3 md:px-10"><span className="mono-label text-[7px] text-bone-mute">Scroll to explore the operation ↓</span></div>
-              </div>
-            </div>
-          </div>
-          <div className="laptop-base">
-            <div className="laptop-notch" />
-          </div>
-        </div>
-      </div>
-      <div className="pointer-events-none absolute bottom-10 left-0 right-0 text-center"><span className="mono-label text-bone-mute">Scroll to open</span></div>
-    </section>
-  );
-}
-
 function Hero() {
   const root = useRef<HTMLElement>(null);
   const barsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -659,7 +540,6 @@ function FinalCTA() {
 export default function Home() {
   return (
     <>
-      <LaptopIntro />
       <Hero />
       <Positioning />
       <CapabilityBand />
