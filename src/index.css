@@ -103,6 +103,17 @@ body {
   .field[aria-invalid="true"] { border-color: var(--color-ember); }
 }
 
+/* ---- rising background graph ---- */
+.graph-bar {
+  display: block;
+  transform-origin: bottom;
+  animation: graph-pull-up 1.25s var(--ease-out-expo) both;
+}
+@keyframes graph-pull-up {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
 /* ---- typewriter copy ---- */
 .typewriter-copy::after {
   content: "▋";

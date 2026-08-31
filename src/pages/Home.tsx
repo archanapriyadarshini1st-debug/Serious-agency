@@ -173,15 +173,20 @@ function CapabilityBand() {
 }
 
 function Positioning() {
+  const graphBars = ["h-[28%]", "h-[45%]", "h-[38%]", "h-[68%]", "h-[56%]", "h-[84%]"];
   return (
-    <section className="mx-auto max-w-[1600px] px-5 py-28 md:px-10 md:py-40">
-      <Reveal><SectionTag index="01" label="What we actually do" /></Reveal>
-      <div className="mt-10 max-w-5xl">
-        <Reveal delay={0.05}>
-          <h2 className="font-display max-w-4xl text-5xl leading-[0.92] text-bone md:text-8xl">
-            Replace <span className="text-red">Busywork</span><br />With Intelligence.
-          </h2>
-        </Reveal>
+    <section className="blueprint relative overflow-hidden border-y border-line px-5 py-28 md:px-10 md:py-40">
+      <div className="positioning-graph pointer-events-none absolute inset-x-0 bottom-0 flex h-[78%] items-end justify-center gap-2 opacity-25 md:gap-5" aria-hidden>
+        {graphBars.map((height, i) => <span key={i} className={`graph-bar ${height} w-[10vw] max-w-36 bg-red md:w-[8vw]`} style={{ animationDelay: `${i * 90}ms` }} />)}
+      </div>
+      <div className="relative z-10 mx-auto max-w-[1600px]">
+        <Reveal><SectionTag index="01" label="What we actually do" /></Reveal>
+        <div className="mt-16 max-w-5xl md:mx-auto">
+          <Reveal delay={0.05}>
+            <h2 className="mx-auto max-w-5xl text-center font-display text-5xl leading-[0.92] text-bone md:text-8xl">
+              Replace <span className="text-red">Busywork</span><br />With Intelligence.
+            </h2>
+          </Reveal>
         <Reveal delay={0.12}>
           <p className="mt-10 text-2xl font-semibold leading-snug text-bone md:text-[2.6rem] md:leading-[1.2]">
             <Typewriter
@@ -197,6 +202,7 @@ function Positioning() {
             operation — so the humans left in the loop do only what humans should.
           </p>
         </Reveal>
+        </div>
       </div>
     </section>
   );
