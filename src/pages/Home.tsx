@@ -92,7 +92,7 @@ function Hero() {
       <div className="pulse-glow pointer-events-none absolute -right-40 top-1/4 h-[60vh] w-[60vh] rounded-full bg-red/10 blur-[140px]" aria-hidden />
 
       {/* the four rectangles */}
-      <div className="bars-wrap pointer-events-none absolute inset-x-0 bottom-0 flex h-[30vh] items-end justify-center gap-2 px-3 opacity-90 sm:gap-3 md:inset-x-auto md:right-[4vw] md:h-[78vh] md:w-[56vw] md:justify-end md:gap-4 md:px-0 md:opacity-100" aria-hidden>
+      <div className="bars-wrap pointer-events-none absolute inset-x-0 bottom-0 z-0 flex h-[78vh] items-end justify-center gap-2 px-3 opacity-35 sm:gap-3 md:gap-4 md:px-10" aria-hidden>
         {BARS.map((b, i) => (
           <div
             key={i}
@@ -109,17 +109,16 @@ function Hero() {
       </div>
 
       {/* copy */}
-      <div className="hero-copy relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-14 md:px-10 md:pb-20">
+      <div className="hero-copy relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-14 text-center md:px-10 md:pb-20">
         <div className="hero-fade mb-6 flex translate-y-4 items-center gap-4 opacity-0">
           <span className="h-2 w-2 bg-red" />
           <span className="mono-label text-bone-dim">AutomateX — Intelligent Automation Studio</span>
         </div>
-        <h1 className="font-display text-[15vw] leading-[0.92] text-bone sm:text-[13vw] lg:text-[8.2vw]">
-          <span className="mask-line"><span>Replace</span></span>
-          <span className="mask-line"><span className="text-red">Busywork</span></span>
+        <h1 className="mx-auto max-w-6xl font-display text-[14vw] leading-[0.88] text-bone sm:text-[12vw] lg:text-[8.5vw]">
+          <span className="mask-line"><span>Replace <span className="text-red">Busywork</span></span></span>
           <span className="mask-line"><span>With Intelligence.</span></span>
         </h1>
-        <div className="mt-8 flex max-w-xl flex-col gap-8 md:max-w-[40vw]">
+        <div className="mx-auto mt-8 flex max-w-xl flex-col items-center gap-8 md:max-w-[40vw]">
           <p className="hero-fade translate-y-4 text-base leading-relaxed text-bone-dim opacity-0 md:text-lg">
             AutomateX designs AI agents and automation systems that run your repetitive operations end-to-end — precise, reliable, invisible. Your team ships; the busywork disappears.
           </p>
@@ -173,20 +172,10 @@ function CapabilityBand() {
 }
 
 function Positioning() {
-  const graphBars = ["h-[28%]", "h-[45%]", "h-[38%]", "h-[68%]", "h-[56%]", "h-[84%]"];
   return (
-    <section className="blueprint relative overflow-hidden border-y border-line px-5 py-28 md:px-10 md:py-40">
-      <div className="positioning-graph pointer-events-none absolute inset-x-0 bottom-0 flex h-[78%] items-end justify-center gap-2 opacity-25 md:gap-5" aria-hidden>
-        {graphBars.map((height, i) => <span key={i} className={`graph-bar ${height} w-[10vw] max-w-36 bg-red md:w-[8vw]`} style={{ animationDelay: `${i * 90}ms` }} />)}
-      </div>
-      <div className="relative z-10 mx-auto max-w-[1600px]">
-        <Reveal><SectionTag index="01" label="What we actually do" /></Reveal>
-        <div className="mt-16 max-w-5xl md:mx-auto">
-          <Reveal delay={0.05}>
-            <h2 className="mx-auto max-w-5xl text-center font-display text-5xl leading-[0.92] text-bone md:text-8xl">
-              Replace <span className="text-red">Busywork</span><br />With Intelligence.
-            </h2>
-          </Reveal>
+    <section className="mx-auto max-w-[1600px] px-5 py-28 md:px-10 md:py-40">
+      <Reveal><SectionTag index="01" label="What we actually do" /></Reveal>
+      <div className="mt-10 max-w-5xl">
         <Reveal delay={0.12}>
           <p className="mt-10 text-2xl font-semibold leading-snug text-bone md:text-[2.6rem] md:leading-[1.2]">
             <Typewriter
@@ -202,7 +191,6 @@ function Positioning() {
             operation — so the humans left in the loop do only what humans should.
           </p>
         </Reveal>
-        </div>
       </div>
     </section>
   );
