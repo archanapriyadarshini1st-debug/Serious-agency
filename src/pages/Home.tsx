@@ -27,7 +27,7 @@ function LaptopIntro() {
     const content = contentRef.current;
     const frame = frameRef.current;
     if (!rootEl || !screen || !content || !frame) return;
-    const framePath = (index: number) => `${import.meta.env.BASE_URL}laptop-frames/frame-${String(index).padStart(2, "0")}.svg`;
+    const framePath = (index: number) => `${import.meta.env.BASE_URL}laptop-frames/frame-${String(index).padStart(2, "0")}.png`;
 
     if (prefersReduced()) {
       gsap.set(screen, { rotateX: 0 });
@@ -91,7 +91,7 @@ function LaptopIntro() {
     <section ref={root} className="laptop-intro relative h-screen bg-ink" aria-label="AutomateX website preview">
       <div className="laptop-stage flex h-screen items-center justify-center overflow-hidden px-5 pt-16">
         <div className="laptop-assembly relative w-full max-w-5xl">
-          <img ref={frameRef} src={`${import.meta.env.BASE_URL}laptop-frames/frame-01.svg`} alt="MacBook opening to reveal the AutomateX website" className="laptop-frame-image pointer-events-none absolute inset-0 z-10 h-full w-full object-contain" />
+          <img ref={frameRef} src={`${import.meta.env.BASE_URL}laptop-frames/frame-01.png`} alt="MacBook opening to reveal the AutomateX website" className="laptop-frame-image pointer-events-none absolute inset-0 z-10 h-full w-full object-contain" />
           <div className="laptop-screen" ref={screenRef}>
             <div className="laptop-camera" />
             <div className="laptop-display">
